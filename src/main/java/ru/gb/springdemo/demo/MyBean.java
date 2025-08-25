@@ -1,45 +1,45 @@
 package ru.gb.springdemo.demo;
 
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
-@Slf4j
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+
 @Component
 public class MyBean {
 
-  @Value("${application.max-allowed-books:1}")
-  private int myProperty;
+    private static final Logger log = LoggerFactory.getLogger(MyBean.class);
 
-  public MyBean(MyService myService) {
-    log.info("constructor");
-  }
+    @Value("${application.issue.max-allowed-books:1}")
+    private int myProperty;
 
-  @Autowired
-  public void setMyService(MyService myService) {
-    log.info("setter-injection");
-    // this.myService = myService
-  }
+    public MyBean(MyService myService) {
+        log.info("constructor");
+    }
 
-  @PostConstruct
-  public void postConstruct() {
-    log.info("postConstruct");
-  }
+    @Autowired
+    public void setMyService(MyService myService) {
+        log.info("setter-injection");
+    }
 
-  @EventListener(DatabaseConnectionSetupEvent.class)
-  public void onDatabaseConenctionSetup() {
-    log.info("onDatabaseConenctionSetup");
+    @PostConstruct
+    public void postConstruct() {
+        log.info("postConstruct");
+    }
 
-    log.info("property = {}", myProperty);
-  }
+    @EventListener(DatabaseConnectionSetupEvent.class)
+    public void onDatabaseConenctionSetup() {
+        log.info("onDatabaseConenctionSetup");
+        log.info("property = {}", myProperty);
+    }
 
-  @PreDestroy
-  public void preDestroy() {
-    log.info("preDestroy");
-  }
-
+    @PreDestroy
+    public void preDestroy() {
+        log.info("preDestroy");
+    }
 }

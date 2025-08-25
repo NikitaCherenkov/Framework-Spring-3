@@ -1,21 +1,23 @@
 package ru.gb.springdemo.api;
 
-import lombok.Data;
-
-/**
- * Запрос на выдачу
- */
-@Data
 public class IssueRequest {
 
-  /**
-   * Идентификатор читателя
-   */
-  private long readerId;
+    private long readerId;
+    private long bookId;
 
-  /**
-   * Идентификатор книги
-   */
-  private long bookId;
+    public long getReaderId() {
+        return readerId;
+    }
 
+    public void setReaderId(long readerId) {
+        this.readerId = readerId;
+    }
+
+    public long getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(long bookId) {
+        this.bookId = bookId;
+    }
 }

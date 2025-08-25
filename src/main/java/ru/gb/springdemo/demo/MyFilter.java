@@ -1,34 +1,32 @@
 package ru.gb.springdemo.demo;
 
-import jakarta.annotation.PostConstruct;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
-
 import java.io.IOException;
 
-@Slf4j
 @Component
 public class MyFilter implements Filter {
 
-  @Override
-  public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-    if (request instanceof HttpServletRequest httpRequest) {
-//      HttpServletRequest httpRequest = (HttpServletRequest) request;
+    private static final Logger log = LoggerFactory.getLogger(MyFilter.class);
 
-      String requestURI = httpRequest.getRequestURI();
-      log.info("Income request: {}", requestURI);
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        if (request instanceof HttpServletRequest httpRequest) {
+            String requestURI = httpRequest.getRequestURI();
+            log.info("Income request: {}", requestURI);
 
-      if (requestURI.startsWith("/admin")) {
-        ((HttpServletResponse) response).sendError(403);
-      } else {
-        chain.doFilter(request, response);
-      }
-    } else {
-      chain.doFilter(request, response);
+            if (requestURI.startsWith("/admin")) {
+                ((HttpServletResponse) response).sendError(403);
+            } else {
+                chain.doFilter(request, response);
+            }
+        } else {
+            chain.doFilter(request, response);
+        }
     }
-  }
-
 }

@@ -6,28 +6,40 @@ import ru.gb.springdemo.model.Reader;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 @Repository
 public class ReaderRepository {
 
-  private final List<Reader> readers;
+    private final List<Reader> readers;
 
-  public ReaderRepository() {
-    this.readers = new ArrayList<>();
-  }
+    public ReaderRepository() {
+        this.readers = new ArrayList<>();
+    }
 
-  @PostConstruct
-  public void generateData() {
-    readers.addAll(List.of(
-      new ru.gb.springdemo.model.Reader("Игорь")
-    ));
-  }
+    @PostConstruct
+    public void generateData() {
+        readers.addAll(List.of(
+                new Reader("Игорь"),
+                new Reader("Анна"),
+                new Reader("Петр")
+        ));
+    }
 
-  public Reader getReaderById(long id) {
-    return readers.stream().filter(it -> Objects.equals(it.getId(), id))
-      .findFirst()
-      .orElse(null);
-  }
+    public Reader getReaderById(long id) {
+        return readers.stream().filter(it -> it.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
 
+    public void save(Reader reader) {
+        readers.add(reader);
+    }
+
+    public void deleteReader(long id) {
+        readers.removeIf(reader -> reader.getId() == id);
+    }
+
+    public List<Reader> getAllReaders() {
+        return new ArrayList<>(readers);
+    }
 }
